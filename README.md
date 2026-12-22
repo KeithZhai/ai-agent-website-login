@@ -2,7 +2,7 @@
 
 To let an AI agent work on a site behind a login, give it a browser that keeps state between runs, and decide how it signs in: either you log in once and the provider saves the session (a "profile" or "context"), or the agent signs in itself with credentials it never sees in the prompt (a vault or managed identity). Hosted browser providers that support this include Browserbase, Steel, Hyperbrowser, Kernel, Browserless, Anchor Browser, Browser Use Cloud and TinyFish. For forms and multi-step tasks, a web agent API (TinyAgent, Browser Use's Agent API, Anchor's tasks, or Stagehand on Browserbase) takes a goal in plain language instead of a click script.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinyAgent (one of the options below). Every cell paraphrases the provider's own docs (linked), read Dec 21, 2026. Prices, limits and success-rate claims are left out on purpose. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinyAgent (one of the options below). Every cell paraphrases the provider's own docs (linked), read Dec 21 to 22, 2026. Prices, limits and success-rate claims are left out on purpose. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Three ways to handle the login
 
@@ -18,14 +18,36 @@ Never put a password in the agent's goal or prompt: anything in the prompt can e
 
 | Provider | Saved session | Stored credentials |
 |---|---|---|
-| [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Contexts (cookies, localStorage, IndexedDB; `persist: true`) | Not covered on the linked page |
+| [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Contexts (cookies, localStorage, IndexedDB; `persist: true`) | [Secrets](https://docs.browserbase.com/platform/secrets/overview.md) and [1Password](https://docs.browserbase.com/integrations/1password/introduction.md); [website authentication](https://docs.browserbase.com/platform/identity/authentication.md) covers 2FA flows |
 | [Steel](https://steel.dev/llms.txt) | Profiles and session context | Stored credentials |
 | [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Profiles (user data directory; `persistChanges: true`) | Not covered on the linked page |
-| [Kernel](https://www.kernel.sh/docs/browsers/profiles) | Profiles (cookies, site data, tabs; `save_changes`) | Not covered on the linked page |
+| [Kernel](https://www.kernel.sh/docs/browsers/profiles) | Profiles (cookies, site data, tabs; `save_changes`) | [Managed Auth](https://www.kernel.sh/docs/auth/managed-auth.md) and [Vaults](https://www.kernel.sh/docs/vaults/overview.md): fills credentials without passing them through the model; 1Password and passkeys supported |
 | [Browserless](https://docs.browserless.io/baas/session-management/persisting-state) | Sessions with a `ttl` and an isolated `userDataDir` | Not covered on the linked page |
 | [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication) | Browser profiles | Managed authentication: identities that re-authenticate automatically |
-| [Browser Use Cloud](https://docs.browser-use.com/llms.txt) | Profiles for login reuse | Not covered on the linked page |
+| [Browser Use Cloud](https://docs.browser-use.com/cloud/browser/sticky-identity.md) | Profiles for login reuse | [Website logins and secrets](https://docs.browser-use.com/cloud/guides/secrets.md); [1Password](https://docs.browser-use.com/cloud/guides/1password.md) |
 | [TinyFish](https://docs.tinyfish.ai/tinyagent/api/profiles/tinyprofile.md) | TinyProfiles (setup session, save, then `use_profile: true`) | [TinyVault](https://docs.tinyfish.ai/tinyagent/how-to/vault-login.md): credentials from your connected password manager |
+
+## The do-it-yourself version (Playwright)
+
+If you run your own browser, Playwright's storage state is the simplest saved session: log in once, save cookies and local storage to a file, load it on later runs ([Playwright docs](https://playwright.dev/python/docs/auth)).
+
+```python
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False)
+    # One-time: sign in by hand, then save the state
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    page.goto("https://example.com/login")
+    input("Log in in the browser window, then press Enter...")
+    ctx.storage_state(path="auth.json")  # keep this file out of git
+
+    # Every later run: start already signed in
+    ctx = browser.new_context(storage_state="auth.json")
+```
+
+The file holds live session cookies, so treat it like a password. Hosted profiles and contexts do the same job on the provider's side, so the file never sits on the machine that runs the agent.
 
 ## Filling forms: script or goal?
 
@@ -44,6 +66,16 @@ A **script** (Playwright, Puppeteer) is exact and cheap to rerun, but breaks whe
 2. Save the profile.
 3. Run TinyAgent with the goal and `use_profile: true`. If the session expires, connect TinyVault so the agent can sign in again with credentials from your password manager ([guide](https://docs.tinyfish.ai/tinyagent/how-to/vault-login.md)).
 
+## FAQ
+
+**What about two-factor authentication?** A saved session usually skips 2FA until it expires. For re-logins, Browserbase documents 2FA flows under [website authentication](https://docs.browserbase.com/platform/identity/authentication.md), and Kernel lists TOTP code generation in its [auth docs](https://www.kernel.sh/docs/auth/overview.md). Codes sent by SMS or email still need a person or an inbox the agent can read.
+
+**Can the agent use my 1Password?** Browserbase, Kernel, Browser Use Cloud and TinyFish (TinyVault) each document a password-manager integration (links in the table). The credentials are filled into the page, not shown to the model.
+
+**Does a saved session work across many parallel runs?** It depends on the site: some log out older sessions when a new one starts. Test with two runs at once before you scale out.
+
+**Is this allowed?** Check the site's terms for your use, and prefer an official API when the site has one.
+
 ## Checklist before you let an agent into an account
 
 - Use a dedicated account or role with the least access the task needs.
@@ -55,5 +87,7 @@ A **script** (Playwright, Puppeteer) is exact and cheap to rerun, but breaks whe
 
 - Cloud browsers for agents compared: [KeithZhai/browserbase-alternatives](https://github.com/KeithZhai/browserbase-alternatives)
 - Web search APIs for agents: [KeithZhai/agentic-search-apis](https://github.com/KeithZhai/agentic-search-apis)
+- Managed browsers that keep sessions between runs: [KeithZhai/managed-browser-authenticated-sessions](https://github.com/KeithZhai/managed-browser-authenticated-sessions)
+- Browser automation MCP servers: [KeithZhai/browser-automation-mcp-servers](https://github.com/KeithZhai/browser-automation-mcp-servers)
 
 License: CC BY 4.0. Corrections welcome as issues or pull requests.
