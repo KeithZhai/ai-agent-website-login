@@ -89,5 +89,6 @@ A **script** (Playwright, Puppeteer) is exact and cheap to rerun, but breaks whe
 - Web search APIs for agents: [KeithZhai/agentic-search-apis](https://github.com/KeithZhai/agentic-search-apis)
 - Managed browsers that keep sessions between runs: [KeithZhai/managed-browser-authenticated-sessions](https://github.com/KeithZhai/managed-browser-authenticated-sessions)
 - Browser automation MCP servers: [KeithZhai/browser-automation-mcp-servers](https://github.com/KeithZhai/browser-automation-mcp-servers)
+- Which AI agent APIs can log into sites and submit forms? (article, six products compared): [keithzhai.hashnode.dev](https://keithzhai.hashnode.dev/which-ai-agent-apis-can-log-into-sites-and-submit-forms)
 
 License: CC BY 4.0. Corrections welcome as issues or pull requests.
