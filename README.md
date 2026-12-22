@@ -1,4 +1,6 @@
-# How to let an AI agent use websites that need a login (2026)
+# Which AI agent APIs can log into sites and submit forms? (2026)
+
+*How to let an AI agent use websites that need a login: the approaches, the providers, and a checklist.*
 
 To let an AI agent work on a site behind a login, give it a browser that keeps state between runs, and decide how it signs in: either you log in once and the provider saves the session (a "profile" or "context"), or the agent signs in itself with credentials it never sees in the prompt (a vault or managed identity). Hosted browser providers that support this include Browserbase, Steel, Hyperbrowser, Kernel, Browserless, Anchor Browser, Browser Use Cloud and TinyFish. For forms and multi-step tasks, a web agent API (TinyAgent, Browser Use's Agent API, Anchor's tasks, or Stagehand on Browserbase) takes a goal in plain language instead of a click script.
 
@@ -60,6 +62,50 @@ A **script** (Playwright, Puppeteer) is exact and cheap to rerun, but breaks whe
 | [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication) | Natural-language web tasks in a session | Profiles and managed authentication |
 | [Browserbase + Stagehand](https://browserbase.com/use-case/browser-mcp) | AI steps inside your own script (open-source framework) | Contexts |
 
+## The options, one by one
+
+Listed alphabetically. "Logs in" means how the provider keeps or restores a signed-in session; "Submits forms" means how you ask it to fill and send a form.
+
+### [Anchor Browser](https://docs.anchorbrowser.io/essentials/managed-authentication)
+
+- Logs in: browser profiles, and managed authentication with identities that re-authenticate automatically.
+- Submits forms: natural-language web tasks; its [form filling example](https://docs.anchorbrowser.io/examples/form-filling.md) returns the submitted values as validated JSON.
+
+### [Browser Use Cloud](https://docs.browser-use.com/cloud/guides/secrets.md)
+
+- Logs in: profiles for login reuse, plus website logins and secrets, including 1Password.
+- Submits forms: a natural-language task on the hosted Agent API, or the open-source Browser Use library.
+
+### [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md)
+
+- Logs in: Contexts keep cookies and storage between runs; Secrets and 1Password supply credentials; website authentication covers 2FA flows.
+- Submits forms: your Playwright script, or Stagehand's `act` steps for AI-driven clicks and typing.
+
+### [Browserless](https://docs.browserless.io/baas/session-management/persisting-state)
+
+- Logs in: sessions with a `ttl` and an isolated `userDataDir`; it also documents a [browser agent login example](https://docs.browserless.io/examples/browser-agent-login).
+- Submits forms: your Puppeteer or Playwright code over CDP.
+
+### [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles)
+
+- Logs in: profiles that save the user data directory (`persistChanges: true`).
+- Submits forms: your CDP script, or autonomous web tasks through its MCP web toolset.
+
+### [Kernel](https://www.kernel.sh/docs/auth/managed-auth.md)
+
+- Logs in: profiles, plus Managed Auth and Vaults that fill credentials without passing them through the model; TOTP and passkeys are documented.
+- Submits forms: your agent or script drives the browser; vault values are injected into fields.
+
+### [Steel](https://steel.dev/llms.txt)
+
+- Logs in: profiles, session context and stored credentials.
+- Submits forms: your Playwright or Puppeteer code, or any agent framework over CDP.
+
+### [TinyFish (TinyAgent)](https://docs.tinyfish.ai/tinyagent/how-to/fill-submit-form-with-vault.md)
+
+- Logs in: TinyProfiles save a session; TinyVault signs in again from a connected password manager.
+- Submits forms: a goal and a URL in plain language, with an optional output schema for the confirmation as JSON.
+
 ## A worked example with TinyFish
 
 1. Create a TinyProfile and open its setup session; connect Playwright to the returned `cdp_url` and log in ([steps](https://docs.tinyfish.ai/tinyagent/api/profiles/tinyprofile.md)).
@@ -82,6 +128,10 @@ A **script** (Playwright, Puppeteer) is exact and cheap to rerun, but breaks whe
 - Keep passwords out of prompts; use a vault or saved session.
 - Cap steps per run and log every action; review runs that submit, buy or delete.
 - Check the site's terms allow automated access for your use.
+
+## Conclusion
+
+Most AI agent APIs that log into sites combine two parts: a way to keep or restore the session (profiles, contexts, vaults) and a way to act on the page (a script, or a goal in plain language). Choose the login part by how often sessions expire and whether you need 2FA; choose the action part by how often the site changes. Test both on one real account before you scale.
 
 ## Related comparisons
 
