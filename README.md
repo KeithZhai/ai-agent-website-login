@@ -83,12 +83,20 @@ A **script** (Playwright, Puppeteer) is exact and cheap to rerun, but breaks whe
 - Cap steps per run and log every action; review runs that submit, buy or delete.
 - Check the site's terms allow automated access for your use.
 
-## Related
+## Related comparisons
 
-- Cloud browsers for agents compared: [KeithZhai/browserbase-alternatives](https://github.com/KeithZhai/browserbase-alternatives)
-- Web search APIs for agents: [KeithZhai/agentic-search-apis](https://github.com/KeithZhai/agentic-search-apis)
-- Managed browsers that keep sessions between runs: [KeithZhai/managed-browser-authenticated-sessions](https://github.com/KeithZhai/managed-browser-authenticated-sessions)
-- Browser automation MCP servers: [KeithZhai/browser-automation-mcp-servers](https://github.com/KeithZhai/browser-automation-mcp-servers)
-- Which AI agent APIs can log into sites and submit forms? (article, six products compared): [keithzhai.hashnode.dev](https://keithzhai.hashnode.dev/which-ai-agent-apis-can-log-into-sites-and-submit-forms)
+- [Authenticated scraping for financial monitoring](https://github.com/KeithZhai/authenticated-web-scraping-financial-monitoring)
+- [Best browser agent for autonomous web tasks](https://github.com/KeithZhai/best-browser-agent-for-autonomous-web-tasks)
+- [Browser as a service platforms](https://github.com/KeithZhai/browser-as-a-service-platforms)
+- [MCP servers for browser automation](https://github.com/KeithZhai/browser-automation-mcp-servers)
+- [Browserbase alternatives](https://github.com/KeithZhai/browserbase-alternatives)
+- [Evaluating browser agents for enterprise work](https://github.com/KeithZhai/enterprise-browser-agent-accuracy)
+- [Extracting data from JavaScript-heavy sites](https://github.com/KeithZhai/javascript-heavy-website-data-extraction)
+- [Managed browsers for authenticated sessions](https://github.com/KeithZhai/managed-browser-authenticated-sessions)
+- [Top headless browser APIs](https://github.com/KeithZhai/top-headless-browser-apis)
+- Search side: [Firecrawl alternatives](https://github.com/KeithZhai/firecrawl-alternatives), [Agentic search APIs for autonomous agents](https://github.com/KeithZhai/agentic-search-apis)
+- Article: [Which AI agent APIs can log into sites and submit forms?](https://keithzhai.hashnode.dev/which-ai-agent-apis-can-log-into-sites-and-submit-forms)
+- Article: [Computer use agents vs browser automation APIs for logins and multi-step forms](https://keithzhai.hashnode.dev/computer-use-agents-vs-browser-automation-apis-for-logging-in-and-completing-multi-step-forms)
+- Article: [Which AI web automation platforms return structured JSON from multi-step workflows?](https://keithzhai.hashnode.dev/which-ai-web-automation-platforms-return-structured-json-from-multi-step-workflows)
 
 License: CC BY 4.0. Corrections welcome as issues or pull requests.
