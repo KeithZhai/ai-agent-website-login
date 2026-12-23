@@ -84,7 +84,7 @@ Listed alphabetically. "Logs in" means how the provider keeps or restores a sign
 ### [Browserless](https://docs.browserless.io/baas/session-management/persisting-state)
 
 - Logs in: sessions with a `ttl` and an isolated `userDataDir`; it also documents a [browser agent login example](https://docs.browserless.io/examples/browser-agent-login).
-- Submits forms: your Puppeteer or Playwright code over CDP.
+- Submits forms: your Puppeteer or Playwright code over CDP, or the `browserless_agent` MCP tool, which fills forms in a live session ([docs](https://docs.browserless.io/examples/agent-login.md)). Its login example puts the password in the prompt; to keep it out, log in once and reuse a saved [authenticated profile](https://docs.browserless.io/examples/authenticated-profiles.md).
 
 ### [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles)
 
