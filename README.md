@@ -88,7 +88,7 @@ Listed alphabetically. "Logs in" means how the provider keeps or restores a sign
 
 ### [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles)
 
-- Logs in: profiles that save the user data directory (`persistChanges: true`).
+- Logs in: profiles that save the user data directory (`persistChanges: true`), or [credential fill](https://www.hyperbrowser.ai/docs/sessions/credentials.md) that types stored usernames, passwords and one-time codes by name, so your code and the model never see the values (public preview, on request).
 - Submits forms: your CDP script, or autonomous web tasks through its MCP web toolset.
 
 ### [Kernel](https://www.kernel.sh/docs/auth/managed-auth.md)
