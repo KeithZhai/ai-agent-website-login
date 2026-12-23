@@ -20,7 +20,7 @@ Never put a password in the agent's goal or prompt: anything in the prompt can e
 
 | Provider | Saved session | Stored credentials |
 |---|---|---|
-| [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Contexts (cookies, localStorage, IndexedDB; `persist: true`) | [Secrets](https://docs.browserbase.com/platform/secrets/overview.md) and [1Password](https://docs.browserbase.com/integrations/1password/introduction.md); [website authentication](https://docs.browserbase.com/platform/identity/authentication.md) covers 2FA flows |
+| [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md) | Contexts (cookies, localStorage, IndexedDB; `persist: true`) | [1Password Agentic Autofill](https://docs.browserbase.com/integrations/1password/agentic-autofill.md) fills logins without returning values to your app (the user approves in 1Password), or the [1Password SDK](https://docs.browserbase.com/integrations/1password/introduction.md) in your code; [Secrets](https://docs.browserbase.com/platform/secrets/overview.md) are for Browserbase Functions; [website authentication](https://docs.browserbase.com/platform/identity/authentication.md) covers 2FA flows |
 | [Steel](https://steel.dev/llms.txt) | [Profiles](https://steel.dev/docs/logins/profiles.md) and [session context](https://steel.dev/docs/logins/session-context.md) | [Credentials](https://steel.dev/docs/logins/credentials.md): a stored username, password and optional one-time password secret, filled into the sign-in form by a session created with `credentials`; never returned to your code or agent |
 | [Hyperbrowser](https://www.hyperbrowser.ai/docs/sessions/profiles) | Profiles (user data directory; `persistChanges: true`) | [Credential fill](https://www.hyperbrowser.ai/docs/sessions/credentials.md): stored usernames, passwords and one-time codes typed into the login form by name, values never returned to your code or the LLM; or fields read from [1Password](https://www.hyperbrowser.ai/docs/sandboxes/1password.md). Public preview, enabled for teams on request |
 | [Kernel](https://www.kernel.sh/docs/browsers/profiles) | Profiles (cookies, site data, tabs; `save_changes`) | [Managed Auth](https://www.kernel.sh/docs/auth/managed-auth.md) and [Vaults](https://www.kernel.sh/docs/vaults/overview.md): fills credentials without passing them through the model; 1Password and passkeys supported |
@@ -78,7 +78,7 @@ Listed alphabetically. "Logs in" means how the provider keeps or restores a sign
 
 ### [Browserbase](https://docs.browserbase.com/platform/browser/core-features/contexts.md)
 
-- Logs in: Contexts keep cookies and storage between runs; Secrets and 1Password supply credentials; website authentication covers 2FA flows.
+- Logs in: Contexts keep cookies and storage between runs; 1Password supplies credentials (Agentic Autofill, or its SDK in your code); website authentication covers 2FA flows.
 - Submits forms: your Playwright script, or Stagehand's `act` steps for AI-driven clicks and typing.
 
 ### [Browserless](https://docs.browserless.io/baas/session-management/persisting-state)
